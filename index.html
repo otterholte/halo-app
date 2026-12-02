@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo · Sing in harmony with yourself</title>
+<meta name="description" content="Halo turns every note you play into a harmony sung in your own voice, live. One voice becomes a whole choir. Free beta for Windows, with Mac, iPhone, iPad and Android on the way.">
+<meta property="og:title" content="Halo · One voice. A whole choir.">
+<meta property="og:description" content="Sing, play a chord, and hear yourself as a choir. Live vocal harmonies in your own voice.">
+<meta property="og:image" content="media/halo-app.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08080c; --bg-2: #0e0e15; --panel: #13131b; --panel-2: #191923; --line: rgba(255,255,255,0.07); --line-2: rgba(255,255,255,0.12);
+  --text: #f3f2f8; --text-2: #a3a2b3; --text-3: #6f6e80; --a: #7c5cff; --b: #3ec5ff; --ok: #3ddc97;
+  --prism: linear-gradient(120deg, #7c5cff 0%, #5b8cff 45%, #3ec5ff 100%);
+  --r: 20px; --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img, video { max-width: 100%; display: block; }
+.wrap { width: min(1160px, 100% - 32px); margin: 0 auto; }
+.grad { background: var(--prism); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(8,8,12,0.72); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+.brand img { width: 28px; height: 28px; }
+.navlinks { display: flex; gap: 22px; margin-left: auto; color: var(--text-2); font-weight: 500; font-size: 14.5px; }
+.navlinks a:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 15px; border: 1px solid var(--line-2); background: var(--panel); transition: transform .15s var(--ease), filter .15s, background .15s; cursor: pointer; white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); background: var(--panel-2); }
+.btn.primary { background: var(--prism); border-color: transparent; color: #fff; box-shadow: 0 14px 40px -14px rgba(124,92,255,0.9), inset 0 1px 0 rgba(255,255,255,0.25); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; border-radius: 11px; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 760px) { .navlinks { display: none; } nav .btn { margin-left: auto; } }
+
+/* hero */
+.hero { position: relative; padding: 72px 0 40px; text-align: center; }
+.hero::before { content: ""; position: absolute; inset: -120px 0 auto; height: 720px; background: radial-gradient(600px 360px at 50% 30%, rgba(124,92,255,0.28), transparent 70%), radial-gradient(500px 300px at 70% 45%, rgba(62,197,255,0.16), transparent 70%); pointer-events: none; z-index: -1; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.03); color: var(--text-2); font-size: 13px; font-weight: 600; }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+h1 { font-size: clamp(42px, 7.4vw, 84px); line-height: 1.02; letter-spacing: -0.045em; margin: 22px auto 18px; font-weight: 800; max-width: 900px; }
+.lead { font-size: clamp(17px, 2vw, 20px); color: var(--text-2); max-width: 640px; margin: 0 auto 30px; }
+.ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.fine { color: var(--text-3); font-size: 13px; margin-top: 14px; }
+.video { position: relative; margin: 52px auto 0; max-width: 1040px; border-radius: 22px; padding: 1px; background: linear-gradient(140deg, rgba(124,92,255,0.7), rgba(255,255,255,0.08) 40%, rgba(62,197,255,0.6)); box-shadow: 0 50px 120px -40px rgba(124,92,255,0.55); }
+.video video { width: 100%; border-radius: 21px; background: #000; aspect-ratio: 16 / 9; }
+.vplay { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 21px; background: linear-gradient(0deg, rgba(8,8,12,0.55), rgba(8,8,12,0.15)); cursor: pointer; border: 0; color: #fff; }
+.vplay span { display: flex; align-items: center; gap: 12px; padding: 14px 22px 14px 16px; border-radius: 999px; background: rgba(10,10,16,0.75); backdrop-filter: blur(10px); border: 1px solid var(--line-2); font-weight: 700; font-size: 15px; }
+.vplay b { width: 40px; height: 40px; border-radius: 50%; background: var(--prism); display: grid; place-items: center; }
+.vplay b svg { width: 16px; height: 16px; margin-left: 3px; }
+.vplay.gone { display: none; }
+
+/* sections */
+section { padding: 96px 0; }
+.eyebrow { color: var(--b); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; letter-spacing: -0.035em; margin: 12px 0 16px; font-weight: 800; }
+.sub { color: var(--text-2); font-size: 18px; max-width: 640px; }
+.center { text-align: center; } .center .sub { margin: 0 auto; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+.step { position: relative; padding: 28px; border-radius: var(--r); background: linear-gradient(180deg, var(--panel), var(--bg-2)); border: 1px solid var(--line); }
+.step .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: rgba(124,92,255,0.16); color: #c9bcff; border: 1px solid rgba(124,92,255,0.4); margin-bottom: 18px; }
+.step h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.02em; }
+.step p { margin: 0; color: var(--text-2); }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+.shot { margin-top: 56px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 100px -40px rgba(0,0,0,0.9); }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.f { padding: 26px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); transition: border-color .2s, transform .2s var(--ease); }
+.f:hover { border-color: rgba(124,92,255,0.45); transform: translateY(-2px); }
+.f .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--prism); margin-bottom: 16px; box-shadow: 0 10px 30px -10px rgba(124,92,255,0.8); }
+.f .ic svg { width: 22px; height: 22px; color: #fff; }
+.f h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.015em; }
+.f p { margin: 0; color: var(--text-2); font-size: 15px; }
+@media (max-width: 960px) { .features { grid-template-columns: 1fr 1fr; } } @media (max-width: 620px) { .features { grid-template-columns: 1fr; } }
+
+.need { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.need div { padding: 22px 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2); }
+.need b { display: block; font-size: 17px; margin-bottom: 4px; } .need span { color: var(--text-2); font-size: 15px; }
+.need .opt { color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) { .need { grid-template-columns: 1fr; } }
+
+/* download */
+#download { position: relative; }
+#download::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 380px at 50% 0%, rgba(124,92,255,0.18), transparent 70%); pointer-events: none; }
+.plats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+.plat { display: flex; flex-direction: column; padding: 26px 22px 22px; border-radius: var(--r); background: linear-gradient(180deg, var(--panel), var(--bg-2)); border: 1px solid var(--line); }
+.plat.me { border-color: rgba(124,92,255,0.65); box-shadow: 0 0 0 4px rgba(124,92,255,0.12); }
+.plat .os { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--panel-2); border: 1px solid var(--line-2); margin-bottom: 16px; }
+.plat .os svg { width: 24px; height: 24px; }
+.plat h3 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+.plat .meta { color: var(--text-3); font-size: 13px; margin: 2px 0 18px; flex: 1; }
+.plat .btn { width: 100%; }
+.plat .btn.soon { color: var(--text-3); pointer-events: none; background: transparent; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--b); margin-left: 6px; vertical-align: 2px; }
+@media (max-width: 960px) { .plats { grid-template-columns: 1fr 1fr; } } @media (max-width: 520px) { .plats { grid-template-columns: 1fr; } }
+.install { position: relative; margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.install div { padding: 22px 24px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); }
+.install h4 { margin: 0 0 10px; font-size: 15px; }
+.install ol { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 14.5px; display: grid; gap: 6px; }
+.install b { color: var(--text); }
+@media (max-width: 760px) { .install { grid-template-columns: 1fr; } }
+
+/* faq */
+.faq { max-width: 780px; margin: 40px auto 0; display: grid; gap: 10px; }
+details { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 4px 22px; }
+summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--text-3); font-weight: 500; font-size: 22px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { margin: 0 0 18px; color: var(--text-2); }
+
+.final { text-align: center; padding: 110px 0 120px; }
+.final h2 { font-size: clamp(36px, 5.4vw, 64px); }
+footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--text-3); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="media/icon.png" alt="">Halo</a>
+  <div class="navlinks"><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+  <a class="btn primary sm" href="#download">Download free</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="pill"><i></i>Free beta · now on Windows</span>
+  <h1>One voice.<br><span class="grad">A whole choir.</span></h1>
+  <p class="lead">Sing into Halo, play a chord, and every note comes back sung in <b>your own voice</b>, live. The big, stacked harmony sound, from one person and a laptop.</p>
+  <div class="ctas">
+    <a class="btn primary" id="heroCta" href="#download">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12"/></svg><span>Download for Windows</span></a>
+    <a class="btn" href="#video" id="watchBtn"><svg viewBox="0 0 20 20"><path d="M7 5.5v9l7-4.5z" fill="currentColor"/></svg>Watch how it works</a>
+  </div>
+  <p class="fine" id="heroFine">Free · Windows 10 &amp; 11 · No account, nothing uploaded</p>
+
+  <div class="video" id="video">
+    <video id="vid" src="media/halo-tutorial.mp4" preload="metadata" playsinline controls poster="media/halo-app.png"></video>
+    <button class="vplay" id="vplay" aria-label="Play the video"><span><b><svg viewBox="0 0 16 16"><path d="M4 2.5v11L13 8z" fill="#fff"/></svg></b>Watch Halo in action</span></button>
+  </div>
+</div></header>
+
+<section id="how"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">How it works</div>
+    <h2>Sing. Play. <span class="grad">Become the choir.</span></h2>
+    <p class="sub">No music theory, no studio and no other singers. If you can hold a note, Halo can harmonize it.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="n">1</div><h3>Sing a note</h3><p>Use any mic, even the one built into your laptop. Halo follows your pitch, your words and your rhythm in real time.</p></div>
+    <div class="step reveal"><div class="n">2</div><h3>Pick the harmony</h3><p>Play notes or chords on a MIDI keyboard, your computer keys, ready-made chord pads, or just hold up your fingers to the camera.</p></div>
+    <div class="step reveal"><div class="n">3</div><h3>Hear yourself stacked</h3><p>Every note you hold is sung back in your voice, tuned, layered and wide. Record it and export the mix in one click.</p></div>
+  </div>
+  <div class="shot reveal"><img src="media/halo-app.png" alt="The Halo app: the sound list, a pitch ring, eight chord pads and a keyboard" loading="lazy" width="3840" height="2029"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Features</div>
+    <h2>Everything you need to <span class="grad">sound huge</span></h2>
+    <p class="sub">Built for singers who want the stacked harmony sound without hiring a choir.</p>
+  </div>
+  <div class="features">
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M8 7v6M16 6v8M4 10v2M20 9v4"/></svg></div><h3>15 ready-made sounds</h3><p>Hard-tuned stacks, airy angels, vocoders, a chopped "Chopvox", glass pads, strings and more. Click one and sing.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><h3>Chord pads that just work</h3><p>Pick a key and get eight chords that sound great together. Hit Shuffle for a brand-new progression any time.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 11.5V9a1.5 1.5 0 0 1 3 0v4.5c0 4-3 7-6.5 7-2.5 0-4-1-5.3-3L4.5 13a1.5 1.5 0 0 1 2.4-1.7l.6.6"/></svg></div><h3>Play with your hands</h3><p>Turn on the camera and hold up 1–5 fingers to switch chords. Pinch and open your other hand to swell the tremolo in and out.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h3l2-6 3 12 3-9 2 3h3"/></svg></div><h3>Auto-tune &amp; tremolo</h3><p>Snap your lead to the key from subtle to robotic. Lock a pulsing tremolo on with one tap, or hold it for just the right moment.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Your voice as 100+ instruments</h3><p>Make your voice play violin, organ, choir pads and over a hundred other instruments, following your phrasing.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Bring your song</h3><p>Paste a chord sheet or an Ultimate Guitar link, then step through the chords with one key while you sing the song.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div><h3>Record &amp; export</h3><p>Record a take, fix the harmony notes afterwards in the editor, and export WAV or MP3 (or MIDI) for your DAW.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Guided sound check</h3><p>The first time you open Halo, it walks you through headphones, your mic and Windows' settings, and fixes glitches for you.</p></div>
+    <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>Everything runs on your device. Your voice and your camera never leave it. No account needed.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">What you need</div>
+    <h2>Probably what you <span class="grad">already have</span></h2>
+  </div>
+  <div class="need">
+    <div class="reveal"><b>A microphone</b><span>Your laptop's built-in mic works. A USB mic or an audio interface (like a Focusrite) sounds even better.</span></div>
+    <div class="reveal"><b>Wired headphones</b><span>So the harmonies don't leak back into the mic. Bluetooth works but adds a little delay.</span></div>
+    <div class="reveal"><div class="opt">Optional</div><b>A MIDI keyboard</b><span>Nice to have, not required. Your computer keys, the chord pads or your hands play Halo too.</span></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Download</div>
+    <h2>Get Halo <span class="grad">free</span></h2>
+    <p class="sub">It's a free beta. Install it, run the quick sound check, and start singing.</p>
+  </div>
+  <div class="plats">
+    <div class="plat reveal" data-os="win"><div class="os"><svg viewBox="0 0 24 24" fill="#5ab4ff"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg></div>
+      <h3>Windows</h3><div class="meta">Windows 10 &amp; 11 · 42 MB</div>
+      <a class="btn primary" data-link="win" href="#">Download</a></div>
+    <div class="plat reveal" data-os="mac"><div class="os"><svg viewBox="0 0 24 24" fill="#e9e9f0"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.5zM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg></div>
+      <h3>Mac</h3><div class="meta" data-meta="mac">macOS · Apple silicon &amp; Intel</div>
+      <a class="btn" data-link="mac" href="#">Coming soon</a></div>
+    <div class="plat reveal" data-os="ios"><div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#e9e9f0" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg></div>
+      <h3>iPhone &amp; iPad <span class="tag">Beta</span></h3><div class="meta" data-meta="ios">Through Apple's TestFlight app</div>
+      <a class="btn" data-link="ios" href="#">Coming soon</a></div>
+    <div class="plat reveal" data-os="android"><div class="os"><svg viewBox="0 0 24 24" fill="#3ddc84"><path d="M7.2 9h9.6v8.2a1.3 1.3 0 0 1-1.3 1.3h-1v2.6a1.2 1.2 0 0 1-2.4 0v-2.6h-.2v2.6a1.2 1.2 0 0 1-2.4 0v-2.6h-1a1.3 1.3 0 0 1-1.3-1.3zM5 9.2a1.2 1.2 0 0 1 2.4 0V14a1.2 1.2 0 0 1-2.4 0zM16.6 9.2a1.2 1.2 0 0 1 2.4 0V14a1.2 1.2 0 0 1-2.4 0zM7.3 8.2a4.8 4.8 0 0 1 2.5-3.9L8.9 2.8a.3.3 0 0 1 .5-.3l1 1.5a5.4 5.4 0 0 1 3.2 0l1-1.5a.3.3 0 0 1 .5.3l-.9 1.5a4.8 4.8 0 0 1 2.5 3.9z"/></svg></div>
+      <h3>Android</h3><div class="meta" data-meta="android">Phones &amp; tablets</div>
+      <a class="btn" data-link="android" href="#">Coming soon</a></div>
+  </div>
+  <div class="install">
+    <div class="reveal"><h4>Installing on Windows</h4><ol>
+      <li>Click <b>Download</b> and open <b>Halo-Setup.exe</b>.</li>
+      <li>If Windows says "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b>. Halo is an indie app without a paid Microsoft signature.</li>
+      <li>Halo installs in a few seconds (no admin password) and lands in your Start menu and on your desktop.</li></ol></div>
+    <div class="reveal"><h4>First time you open it</h4><ol>
+      <li>Plug in <b>wired headphones</b>.</li>
+      <li>Follow the short <b>sound check</b>: pick your mic, and Halo checks your Windows settings for you.</li>
+      <li>Hold a chord, or click a pad, and <b>sing</b>.</li></ol></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="center reveal"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
+  <div class="faq">
+    <details class="reveal"><summary>Is Halo really free?</summary><p>Yes. Halo is a free beta while it's being built. There's no account and no ads.</p></details>
+    <details class="reveal"><summary>Does my voice get uploaded anywhere?</summary><p>No. All the audio processing happens on your own device, and so does the hand tracking if you turn the camera on. Nothing is recorded unless you press record, and recordings stay on your computer.</p></details>
+    <details class="reveal"><summary>Why do I need headphones?</summary><p>Halo sings the harmonies back to you while you sing. Through speakers, the mic hears them and sings them again, so you get a repeating echo. Wired headphones avoid that and have no extra delay. Bluetooth headphones work, but they lag a fifth of a second or so.</p></details>
+    <details class="reveal"><summary>Do I need a MIDI keyboard?</summary><p>No. You can play with your computer keyboard (A, W, S, E, D…), click the eight chord pads, or hold up fingers to your camera. A MIDI keyboard is just a nice extra.</p></details>
+    <details class="reveal"><summary>The sound keeps cutting out on long notes. Why?</summary><p>Many laptops "clean up" the mic for video calls, and that cleanup thinks a held, sung note is background noise. Halo's sound check spots this and shows you how to turn Windows' <b>Audio enhancements</b> off for your mic. It takes about ten seconds.</p></details>
+    <details class="reveal"><summary>When are Mac, iPhone, iPad and Android coming?</summary><p>They're being built now. iPhone and iPad are already in beta testing through TestFlight. The buttons above switch on as each one is ready.</p></details>
+  </div>
+</div></section>
+
+<div class="final"><div class="wrap reveal">
+  <h2>Your voice is a choir.<br><span class="grad">Go hear it.</span></h2>
+  <div class="ctas" style="margin-top:28px"><a class="btn primary" href="#download" id="finalCta">Download Halo free</a></div>
+</div></div>
+
+<footer><div class="wrap">
+  <span>© Halo. Made for singers.</span>
+  <span>Instrument sounds: GeneralUser GS by S. Christian Collins. Hand tracking: Google MediaPipe (Apache 2.0).</span>
+</div></footer>
+
+<script>
+// ---- download links: fill these in as each version is ready ("" = coming soon)
+const LINKS = {
+  win: 'https://github.com/otterholte/halo-app/releases/latest/download/Halo-Setup.exe',
+  mac: '',
+  ios: '',
+  android: '',
+};
+const LABEL = { win: 'Download for Windows', mac: 'Download for Mac', ios: 'Get it on TestFlight', android: 'Get it for Android' };
+const ua = navigator.userAgent;
+const me = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : /Mac OS X|Macintosh/.test(ua) ? 'mac' : 'win';
+document.querySelectorAll('[data-link]').forEach((a) => {
+  const k = a.dataset.link, url = LINKS[k];
+  if (url) { a.href = url; a.textContent = k === 'win' ? 'Download' : k === 'ios' ? 'Join the beta' : 'Download'; a.classList.add('primary'); a.classList.remove('soon'); }
+  else { a.textContent = 'Coming soon'; a.classList.add('soon'); a.classList.remove('primary'); a.removeAttribute('href'); }
+});
+document.querySelector(`.plat[data-os=${me}]`)?.classList.add('me');
+// hero button: your platform if it's ready, otherwise the download section
+const hero = document.getElementById('heroCta'), heroFine = document.getElementById('heroFine');
+if (LINKS[me]) { hero.href = LINKS[me]; hero.querySelector('span').textContent = LABEL[me]; }
+else {
+  hero.href = '#download'; hero.querySelector('span').textContent = me === 'win' ? 'Download for Windows' : 'See all downloads';
+  heroFine.textContent = { mac: 'Mac version coming soon · free on Windows today', ios: 'iPhone & iPad beta coming soon · free on Windows today', android: 'Android coming soon · free on Windows today' }[me] || heroFine.textContent;
+}
+// video: big play overlay, then native controls
+const vid = document.getElementById('vid'), vp = document.getElementById('vplay');
+vp.addEventListener('click', () => { vp.classList.add('gone'); vid.play(); });
+vid.addEventListener('play', () => vp.classList.add('gone'));
+document.getElementById('watchBtn').addEventListener('click', () => setTimeout(() => { vp.classList.add('gone'); vid.play(); }, 450));
+// reveal on scroll
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

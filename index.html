@@ -139,7 +139,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <span class="pill"><i></i>Free beta · now on Windows</span>
+  <span class="pill"><i></i>Free beta · Windows &amp; Android</span>
   <h1>One voice.<br><span class="grad">A whole choir.</span></h1>
   <p class="lead">Sing into Halo, play a chord, and every note comes back sung in <b>your own voice</b>, live. The big, stacked harmony sound, from one person and a laptop.</p>
   <div class="ctas">
@@ -217,7 +217,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       <h3>iPhone &amp; iPad <span class="tag">Beta</span></h3><div class="meta" data-meta="ios">Through Apple's TestFlight app</div>
       <a class="btn" data-link="ios" href="#">Coming soon</a></div>
     <div class="plat reveal" data-os="android"><div class="os"><svg viewBox="0 0 24 24" fill="#3ddc84"><path d="M7.2 9h9.6v8.2a1.3 1.3 0 0 1-1.3 1.3h-1v2.6a1.2 1.2 0 0 1-2.4 0v-2.6h-.2v2.6a1.2 1.2 0 0 1-2.4 0v-2.6h-1a1.3 1.3 0 0 1-1.3-1.3zM5 9.2a1.2 1.2 0 0 1 2.4 0V14a1.2 1.2 0 0 1-2.4 0zM16.6 9.2a1.2 1.2 0 0 1 2.4 0V14a1.2 1.2 0 0 1-2.4 0zM7.3 8.2a4.8 4.8 0 0 1 2.5-3.9L8.9 2.8a.3.3 0 0 1 .5-.3l1 1.5a5.4 5.4 0 0 1 3.2 0l1-1.5a.3.3 0 0 1 .5.3l-.9 1.5a4.8 4.8 0 0 1 2.5 3.9z"/></svg></div>
-      <h3>Android</h3><div class="meta" data-meta="android">Phones &amp; tablets</div>
+      <h3>Android <span class="tag">Beta</span></h3><div class="meta" data-meta="android">Android 8+ · 91 MB · Google Play coming soon</div>
       <a class="btn" data-link="android" href="#">Coming soon</a></div>
   </div>
   <div class="install">
@@ -229,6 +229,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       <li>Plug in <b>wired headphones</b>.</li>
       <li>Follow the short <b>sound check</b>: pick your mic, and Halo checks your Windows settings for you.</li>
       <li>Hold a chord, or click a pad, and <b>sing</b>.</li></ol></div>
+    <div class="reveal"><h4>Installing on Android</h4><ol>
+      <li>Tap <b>Download</b> on your phone or tablet and open <b>Halo-Android.apk</b>.</li>
+      <li>If Android asks, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>. (The Google Play version is on its way.)</li>
+      <li>Open Halo, allow the microphone, plug in wired headphones and sing.</li></ol></div>
   </div>
 </div></section>
 
@@ -260,7 +264,7 @@ const LINKS = {
   win: 'https://github.com/otterholte/halo-app/releases/latest/download/Halo-Setup.exe',
   mac: '',
   ios: '',
-  android: '',
+  android: 'https://github.com/otterholte/halo-app/releases/latest/download/Halo-Android.apk',
 };
 const LABEL = { win: 'Download for Windows', mac: 'Download for Mac', ios: 'Get it on TestFlight', android: 'Get it for Android' };
 const ua = navigator.userAgent;

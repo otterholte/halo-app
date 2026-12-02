@@ -281,7 +281,7 @@ document.querySelectorAll('[data-link]').forEach((a) => {
 document.querySelector(`.plat[data-os=${me}]`)?.classList.add('me');
 // hero button: your platform if it's ready, otherwise the download section
 const hero = document.getElementById('heroCta'), heroFine = document.getElementById('heroFine');
-if (LINKS[me]) { hero.href = LINKS[me]; hero.querySelector('span').textContent = LABEL[me]; }
+if (LINKS[me]) { hero.href = LINKS[me]; hero.querySelector('span').textContent = LABEL[me]; heroFine.textContent = { win: 'Free · Windows 10 & 11 · No account, nothing uploaded', mac: 'Free · macOS · No account, nothing uploaded', ios: 'Free beta on TestFlight · iPhone & iPad · Nothing uploaded', android: 'Free · Android 8 and newer · No account, nothing uploaded' }[me]; }
 else {
   hero.href = '#download'; hero.querySelector('span').textContent = me === 'win' ? 'Download for Windows' : 'See all downloads';
   heroFine.textContent = { mac: 'Mac version coming soon · free on Windows today', ios: 'iPhone & iPad beta coming soon · free on Windows today', android: 'Android coming soon · free on Windows today' }[me] || heroFine.textContent;

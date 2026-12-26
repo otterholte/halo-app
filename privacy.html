@@ -5,23 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halo Privacy Policy</title>
 <meta name="description" content="How Halo handles your microphone, camera and recordings: everything stays on your device.">
+<script>
+// light or dark: what you picked last time, otherwise your device's own setting (set before the page draws)
+(() => {
+  let t = null; try { t = localStorage.getItem('halo-theme'); } catch {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
 <link rel="icon" href="media/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #08080c; --text: #f3f2f8; --text-2: #a3a2b3; --line: rgba(255,255,255,0.08); }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 Inter, system-ui, sans-serif; }
+:root { --bg: #08080c; --text: #ffffff; --text-2: #d3d2de; --line: rgba(255,255,255,0.34); --panel: #13131b; --link: #a5c3ff; color-scheme: dark; }
+:root[data-theme="light"] { --bg: #ffffff; --text: #12111a; --text-2: #3b3a4a; --line: #85849a; --panel: #ffffff; --link: #1a4fc4; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 Inter, system-ui, sans-serif; }
 main { width: min(760px, 100% - 32px); margin: 0 auto; padding: 48px 0 80px; }
-a { color: #8fb4ff; }
+a { color: var(--link); }
 h1 { font-size: 38px; letter-spacing: -0.03em; margin: 24px 0 4px; }
 h2 { font-size: 20px; margin: 34px 0 8px; }
 p, li { color: var(--text-2); }
 .top { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
 .top img { width: 26px; height: 26px; }
-.date { color: #6f6e80; font-size: 14px; }
+.date { color: var(--text-2); font-size: 16px; }
+.bar { display: flex; align-items: center; justify-content: space-between; }
+.theme { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 15.5px Inter, system-ui, sans-serif; cursor: pointer; }
+.theme svg { width: 18px; height: 18px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 </style>
 </head>
 <body><main>
-<a class="top" href="./"><img src="media/icon.png" alt="">Halo</a>
+<div class="bar"><a class="top" href="./"><img src="media/icon.png" alt="">Halo</a><button class="theme" id="themeBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span></span></button></div>
 <h1>Privacy Policy</h1>
 <p class="date">Last updated: December 1, 2026</p>
 
@@ -53,5 +66,21 @@ p, li { color: var(--text-2); }
 
 <h2>Contact</h2>
 <p>Questions? Open an issue at <a href="https://github.com/otterholte/halo-app/issues">github.com/otterholte/halo-app</a>.</p>
-</main></body>
+</main><script>
+// light / dark switch: the button names the mode you'd switch to
+const themeBtn = document.getElementById('themeBtn');
+const showTheme = () => {
+  const other = document.documentElement.dataset.theme === 'light' ? 'Dark' : 'Light';
+  themeBtn.querySelector('span').textContent = other;
+  themeBtn.setAttribute('aria-label', `${other} mode: switch to it`);
+};
+themeBtn.addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('halo-theme', t); } catch {}
+  showTheme();
+});
+showTheme();
+</script>
+</body>
 </html>

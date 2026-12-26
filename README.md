@@ -1,5 +1,7 @@
 <div align="center">
 
+**Website: [otterholte.github.io/halo-app](https://otterholte.github.io/halo-app/)**
+
 <a href="https://otterholte.github.io/halo-app/"><img src="media/icon.png" width="88" alt="Halo logo"></a>
 
 # Halo
@@ -15,8 +17,6 @@ Sing a note, tap a chord, and hear the choir.
 <a href="https://github.com/otterholte/halo-app/releases/latest/download/Halo-Android.apk"><img src="media/readme/get-android.png" width="196" alt="Download Halo for Android"></a>
 
 Free beta. No account, no ads, and your voice never leaves your device.
-
-**[Visit the Halo website →](https://otterholte.github.io/halo-app/)**
 
 <a href="https://otterholte.github.io/halo-app/"><img src="media/readme/halo-demo.gif" width="860" alt="Halo in use: chord pads are tapped one after another, and the harmony notes light up on the pitch ring and the keyboard"></a>
 

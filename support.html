@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo Support</title>
+<meta name="description" content="Help with Halo: sound, microphone, headphones, recording and how to reach us.">
+<script>
+// light or dark: what you picked last time, otherwise your device's own setting (set before the page draws)
+(() => {
+  let t = null; try { t = localStorage.getItem('halo-theme'); } catch {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<link rel="icon" href="media/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #08080c; --text: #ffffff; --text-2: #d3d2de; --line: rgba(255,255,255,0.34); --panel: #13131b; --link: #a5c3ff; color-scheme: dark; }
+:root[data-theme="light"] { --bg: #ffffff; --text: #12111a; --text-2: #3b3a4a; --line: #85849a; --panel: #ffffff; --link: #1a4fc4; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 Inter, system-ui, sans-serif; }
+main { width: min(760px, 100% - 32px); margin: 0 auto; padding: 48px 0 80px; }
+a { color: var(--link); }
+h1 { font-size: 38px; letter-spacing: -0.03em; margin: 24px 0 4px; }
+h2 { font-size: 20px; margin: 34px 0 8px; }
+p, li { color: var(--text-2); }
+.top { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+.top img { width: 26px; height: 26px; }
+.date { color: var(--text-2); font-size: 16px; }
+.bar { display: flex; align-items: center; justify-content: space-between; }
+.theme { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 15.5px Inter, system-ui, sans-serif; cursor: pointer; }
+.theme svg { width: 18px; height: 18px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+</style>
+</head>
+<body><main>
+<div class="bar"><a class="top" href="./"><img src="media/icon.png" alt="">Halo</a><button class="theme" id="themeBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span></span></button></div>
+<h1>Halo Support</h1>
+<p class="date">Quick answers, and how to reach us</p>
+
+<h2>I can't hear any harmonies</h2>
+<p>Plug in headphones, tap the microphone button at the top so it says <b>Mic on</b>, tap a chord pad, and sing. Halo starts muted and stays muted on the speaker, so the sound can't squeal.</p>
+
+<h2>Which headphones work best?</h2>
+<p>Wired ones. Bluetooth headphones add a delay that makes it hard to sing along.</p>
+
+<h2>The microphone or camera doesn't work</h2>
+<p>Open your device's settings, find Halo, and allow the microphone. The camera is only needed for Hand controls and for recording video.</p>
+
+<h2>Where are my recordings?</h2>
+<p>On your device. Open the menu, tap <b>Recording &amp; export</b>, and share or save a take from there.</p>
+
+<h2>Privacy</h2>
+<p>Halo has no accounts and doesn't collect your data. Read the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>Contact</h2>
+<p>Found a problem or have an idea? Write to us at <a href="https://github.com/otterholte/halo-app/issues">github.com/otterholte/halo-app/issues</a>. Tell us your device and what happened.</p>
+</main><script>
+// light / dark switch: the button names the mode you'd switch to
+const themeBtn = document.getElementById('themeBtn');
+const showTheme = () => {
+  const other = document.documentElement.dataset.theme === 'light' ? 'Dark' : 'Light';
+  themeBtn.querySelector('span').textContent = other;
+  themeBtn.setAttribute('aria-label', `${other} mode: switch to it`);
+};
+themeBtn.addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('halo-theme', t); } catch {}
+  showTheme();
+});
+showTheme();
+</script>
+</body>
+</html>

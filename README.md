@@ -13,10 +13,10 @@ Sing a note, tap a chord, and hear the choir.
 
 <a href="https://github.com/otterholte/halo-app/releases/latest/download/Halo-Setup.exe"><img src="media/readme/get-windows.png" width="196" alt="Download Halo for Windows"></a>
 <a href="https://github.com/otterholte/halo-app/releases/latest/download/Halo-Mac.dmg"><img src="media/readme/get-mac.png" width="196" alt="Download Halo for Mac"></a>
-<a href="https://testflight.apple.com/join/78xZuM3n"><img src="media/readme/get-ios.png" width="196" alt="Join the Halo beta on iPhone and iPad"></a>
-<a href="https://github.com/otterholte/halo-app/releases/latest/download/Halo-Android.apk"><img src="media/readme/get-android.png" width="196" alt="Download Halo for Android"></a>
+<a href="https://apps.apple.com/app/id6841748521"><img src="media/readme/get-ios.png" width="196" alt="Get Halo on the App Store for iPhone and iPad"></a>
+<a href="https://play.google.com/store/apps/details?id=com.otterholte.halo"><img src="media/readme/get-android.png" width="196" alt="Get Halo on Google Play for Android"></a>
 
-Free beta. No account, no ads, and your voice never leaves your device.
+Free. No account, no ads, and your voice never leaves your device.
 
 <a href="https://otterholte.github.io/halo-app/"><img src="media/readme/halo-demo.gif" width="860" alt="Halo in use: chord pads are tapped one after another, and the harmony notes light up on the pitch ring and the keyboard"></a>
 
@@ -50,7 +50,7 @@ Open **Halo-Mac.dmg** and drag **Halo** onto the **Applications** folder. Then o
 <summary><b>Installing on an iPhone or iPad</b></summary>
 <br>
 
-Tap the **iPhone & iPad** button on your device. Install Apple's free **TestFlight** app if it asks you to, then tap **Accept** and **Install**.
+Tap the **iPhone & iPad** button on your device, then tap **Get** in the App Store.
 
 </details>
 
@@ -58,7 +58,9 @@ Tap the **iPhone & iPad** button on your device. Install Apple's free **TestFlig
 <summary><b>Installing on Android</b></summary>
 <br>
 
-Open **Halo-Android.apk** on your phone or tablet. If Android asks, allow your browser to **install unknown apps**, then tap **Install**. Halo works on Android 8 and newer.
+Tap the **Android** button on your phone or tablet, then tap **Install** in Google Play. Halo works on Android 8 and newer.
+
+If you installed Halo from the website before, remove that version first. Your saved songs and sounds go with it. No Google Play on your device? [Download the APK](https://github.com/otterholte/halo-app/releases/latest/download/Halo-Android.apk) instead.
 
 </details>
 
@@ -87,7 +89,7 @@ Open **Halo-Android.apk** on your phone or tablet. If Android asks, allow your b
 
 ## Questions
 
-**Is it really free?** Yes. Halo is a free beta, with no account and no ads.
+**Is it really free?** Yes. There is no account, no ads and nothing to buy in the app.
 
 **Does my voice get uploaded?** No. The sound, and the camera if you turn it on, are processed on your own device. Read the [privacy policy](https://otterholte.github.io/halo-app/privacy.html).
 
